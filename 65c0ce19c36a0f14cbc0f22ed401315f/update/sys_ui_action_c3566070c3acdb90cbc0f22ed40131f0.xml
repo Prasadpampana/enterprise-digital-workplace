@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_ui_action">
+    <sys_ui_action action="INSERT_OR_UPDATE">
+        <action_name>edw_resolve_incident</action_name>
+        <active>false</active>
+        <client>false</client>
+        <client_script_v2><![CDATA[function onClick(g_form) {
+
+}]]></client_script_v2>
+        <comments/>
+        <condition>current.active == true </condition>
+        <form_action>true</form_action>
+        <form_button>true</form_button>
+        <form_button_icon/>
+        <form_button_v2>false</form_button_v2>
+        <form_context_menu>false</form_context_menu>
+        <form_link>false</form_link>
+        <form_menu_button_v2>false</form_menu_button_v2>
+        <form_style>primary</form_style>
+        <format_for_configurable_workspace>false</format_for_configurable_workspace>
+        <hint>Resolve this incident after completing troubleshooting and documenting the resolution.</hint>
+        <isolate_script>false</isolate_script>
+        <list_action>false</list_action>
+        <list_banner_button>false</list_banner_button>
+        <list_button>false</list_button>
+        <list_button_icon/>
+        <list_choice>false</list_choice>
+        <list_context_menu>false</list_context_menu>
+        <list_link>false</list_link>
+        <list_save_with_form_button>false</list_save_with_form_button>
+        <list_style>primary</list_style>
+        <messages/>
+        <name>EDW - Resolve Incident</name>
+        <onclick/>
+        <order>100</order>
+        <script><![CDATA[
+/*
+ * EDW - Resolve Incident
+ * Server-side UI Action
+ */
+
+// Step 1: Check the current Incident State.
+var state = current.getValue('state');
+
+if (state == '6' || state == '7') {
+
+    gs.addErrorMessage(
+        'This incident is already Resolved or Closed.'
+    );
+
+    action.setRedirectURL(current);
+
+}
+
+// Step 2: Validate Resolution Code and Resolution Notes.
+else if (
+    gs.nil(current.getValue('close_code')) ||
+    gs.nil(current.getValue('close_notes')) ||
+    current.getValue('close_notes').trim() == ''
+) {
+
+    gs.addErrorMessage(
+        'Resolution Code and Resolution Notes are required.'
+    );
+
+    action.setRedirectURL(current);
+
+}
+
+// Step 3: Resolve the Incident after successful validation.
+else {
+
+    current.setValue('state', '6');
+
+    current.update();
+
+    gs.addInfoMessage(
+        'Incident ' + current.getValue('number') +
+        ' has been resolved successfully.'
+    );
+
+    action.setRedirectURL(current);
+}
+]]></script>
+        <show_form_icon_only>false</show_form_icon_only>
+        <show_insert>false</show_insert>
+        <show_list_icon_only>false</show_list_icon_only>
+        <show_multiple_update>false</show_multiple_update>
+        <show_query>false</show_query>
+        <show_update>true</show_update>
+        <sys_class_name>sys_ui_action</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-11-11 16:49:22</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>c3566070c3acdb90cbc0f22ed40131f0</sys_id>
+        <sys_mod_count>7</sys_mod_count>
+        <sys_name>EDW - Resolve Incident</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Enterprise Digital Workplace" source="x_2060278_enterp_0">65c0ce19c36a0f14cbc0f22ed401315f</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Enterprise Digital Workplace">65c0ce19c36a0f14cbc0f22ed401315f</sys_scope>
+        <sys_update_name>sys_ui_action_c3566070c3acdb90cbc0f22ed40131f0</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-11-21 02:29:45</sys_updated_on>
+        <table>incident</table>
+        <ui11_compatible>true</ui11_compatible>
+        <ui16_compatible>false</ui16_compatible>
+    </sys_ui_action>
+</record_update>

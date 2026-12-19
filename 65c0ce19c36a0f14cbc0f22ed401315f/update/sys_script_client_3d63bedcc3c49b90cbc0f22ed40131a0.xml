@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_script_client">
+    <sys_script_client action="INSERT_OR_UPDATE">
+        <active>true</active>
+        <applies_extended>false</applies_extended>
+        <condition/>
+        <description>Prevent users from changing the State of an already-closed incident directly from a list view.</description>
+        <field>state</field>
+        <global>false</global>
+        <isolate_script>true</isolate_script>
+        <messages/>
+        <name>EDW - Prevent State Changes on Closed In</name>
+        <order/>
+        <script><![CDATA[function onCellEdit(sysIDs, table, oldValues, newValue, callback) {
+  var saveAndClose = true;
+ //Type appropriate comment here, and begin script below
+
+ var allowToSave = true;
+ var Close_state = '7';
+
+ for( var i = 0 ; i < oldValues.length; i++){
+
+if (String(oldValues[i]) === Close_state){
+
+ allowToSave = false;
+ break;
+}
+ }
+ if (!allowToSave){
+	alert('EDW Validation: An incident that is already Closed '+'cannot have its State changed through list editing.')
+ }
+ 
+ callback(saveAndClose); 
+}]]></script>
+        <sys_class_name>sys_script_client</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-16 17:43:48</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>3d63bedcc3c49b90cbc0f22ed40131a0</sys_id>
+        <sys_mod_count>8</sys_mod_count>
+        <sys_name>EDW - Prevent State Changes on Closed In</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Enterprise Digital Workplace" source="x_2060278_enterp_0">65c0ce19c36a0f14cbc0f22ed401315f</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Enterprise Digital Workplace">65c0ce19c36a0f14cbc0f22ed401315f</sys_scope>
+        <sys_update_name>sys_script_client_3d63bedcc3c49b90cbc0f22ed40131a0</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-18 12:14:39</sys_updated_on>
+        <table>incident</table>
+        <type>onCellEdit</type>
+        <ui_type>10</ui_type>
+        <view/>
+    </sys_script_client>
+</record_update>

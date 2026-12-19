@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_ui_module">
+    <sys_ui_module action="DELETE">
+        <active>true</active>
+        <application display_value="T1">c83caae6c300dbd0cbc0f22ed40131dd</application>
+        <filter/>
+        <name>T1s</name>
+        <order/>
+        <path/>
+        <path_relative_to_root>false</path_relative_to_root>
+        <roles>x_2060278_enterp_0.t1_user</roles>
+        <sys_class_name>sys_ui_module</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-23 16:20:34</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>c03caae6c300dbd0cbc0f22ed40131e3</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>T1s</sys_name>
+        <sys_package display_value="Enterprise Digital Workplace" source="x_2060278_enterp_0">65c0ce19c36a0f14cbc0f22ed401315f</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Enterprise Digital Workplace">65c0ce19c36a0f14cbc0f22ed401315f</sys_scope>
+        <sys_update_name>sys_ui_module_c03caae6c300dbd0cbc0f22ed40131e3</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-23 16:20:34</sys_updated_on>
+        <table>x_2060278_enterp_0_t1</table>
+        <uncancelable>false</uncancelable>
+        <view_name/>
+    </sys_ui_module>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Enterprise Digital Workplace">65c0ce19c36a0f14cbc0f22ed401315f</application>
+        <file_path/>
+        <instance_id>8f438cd5ff306ad4c80bf8e4fc4fd9cf</instance_id>
+        <instance_name>dev320916</instance_name>
+        <merge_base/>
+        <name>sys_ui_module_c03caae6c300dbd0cbc0f22ed40131e3</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_ui_module"><sys_ui_module action="INSERT_OR_UPDATE"><active>true</active><application display_value="T1">c83caae6c300dbd0cbc0f22ed40131dd</application><filter/><name>T1s</name><order/><path/><path_relative_to_root>false</path_relative_to_root><roles>x_2060278_enterp_0.t1_user</roles><sys_class_name>sys_ui_module</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-10-23 16:20:34</sys_created_on><sys_domain>global</sys_domain><sys_domain_path>/</sys_domain_path><sys_id>c03caae6c300dbd0cbc0f22ed40131e3</sys_id><sys_mod_count>0</sys_mod_count><sys_name>T1s</sys_name><sys_package display_value="Enterprise Digital Workplace" source="x_2060278_enterp_0">65c0ce19c36a0f14cbc0f22ed401315f</sys_package><sys_policy/><sys_scope display_value="Enterprise Digital Workplace">65c0ce19c36a0f14cbc0f22ed401315f</sys_scope><sys_update_name>sys_ui_module_c03caae6c300dbd0cbc0f22ed40131e3</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-10-23 16:20:34</sys_updated_on><table>x_2060278_enterp_0_t1</table><uncancelable>false</uncancelable><view_name/></sys_ui_module></record_update>]]></payload>
+        <payload_hash>-545744071</payload_hash>
+        <record_name>T1s</record_name>
+        <reverted_from/>
+        <source>a1c0ce19c36a0f14cbc0f22ed4013169</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-23 16:20:34</sys_created_on>
+        <sys_id>0c3caae6c300dbd0cbc0f22ed40131e8</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a169906b020000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-23 16:20:34</sys_updated_on>
+        <type>Module</type>
+        <update_guid>883caae65d00dbd0bcd9c345ffec91e7</update_guid>
+        <update_guid_history>883caae65d00dbd0bcd9c345ffec91e7:-545744071</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete/>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-23 16:27:27</sys_created_on>
+        <sys_db_object display_value="" name="sys_ui_module">sys_ui_module</sys_db_object>
+        <sys_id>04df4886317a47e08857572fa2578400</sys_id>
+        <sys_metadata>c03caae6c300dbd0cbc0f22ed40131e3</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>T1s</sys_name>
+        <sys_package display_value="Enterprise Digital Workplace" source="x_2060278_enterp_0">65c0ce19c36a0f14cbc0f22ed401315f</sys_package>
+        <sys_parent/>
+        <sys_policy/>
+        <sys_scope display_value="Enterprise Digital Workplace">65c0ce19c36a0f14cbc0f22ed401315f</sys_scope>
+        <sys_scope_delete display_value="">83a52514e5db435bbd4c29f9f9035371</sys_scope_delete>
+        <sys_update_name>sys_ui_module_c03caae6c300dbd0cbc0f22ed40131e3</sys_update_name>
+        <sys_update_version display_value="sys_ui_module_c03caae6c300dbd0cbc0f22ed40131e3">0c3caae6c300dbd0cbc0f22ed40131e8</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-23 16:27:27</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

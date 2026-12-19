@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl_role">
+    <sys_security_acl_role action="DELETE">
+        <sys_class_name>sys_security_acl_role</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-23 16:20:35</sys_created_on>
+        <sys_id>2c3ceae6c300dbd0cbc0f22ed401313c</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_2060278_enterp_0_t1.x_2060278_enterp_0.t1_user</sys_name>
+        <sys_package display_value="Enterprise Digital Workplace" source="x_2060278_enterp_0">65c0ce19c36a0f14cbc0f22ed401315f</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Enterprise Digital Workplace">65c0ce19c36a0f14cbc0f22ed401315f</sys_scope>
+        <sys_security_acl display_value="x_2060278_enterp_0_t1">dc3ceae6c300dbd0cbc0f22ed4013135</sys_security_acl>
+        <sys_update_name>sys_security_acl_role_2c3ceae6c300dbd0cbc0f22ed401313c</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-23 16:20:35</sys_updated_on>
+        <sys_user_role display_value="x_2060278_enterp_0.t1_user" name="x_2060278_enterp_0.t1_user">bb2cea66c300dbd0cbc0f22ed401314b</sys_user_role>
+    </sys_security_acl_role>
+    <sys_update_version action="INSERT_OR_UPDATE">
+        <action>DELETE</action>
+        <application display_value="Enterprise Digital Workplace">65c0ce19c36a0f14cbc0f22ed401315f</application>
+        <file_path/>
+        <instance_id>8f438cd5ff306ad4c80bf8e4fc4fd9cf</instance_id>
+        <instance_name>dev320916</instance_name>
+        <merge_base/>
+        <name>sys_security_acl_role_2c3ceae6c300dbd0cbc0f22ed401313c</name>
+        <payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_security_acl_role"><sys_security_acl_role action="INSERT_OR_UPDATE"><sys_class_name>sys_security_acl_role</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-10-23 16:20:35</sys_created_on><sys_id>2c3ceae6c300dbd0cbc0f22ed401313c</sys_id><sys_mod_count>0</sys_mod_count><sys_name>x_2060278_enterp_0_t1.x_2060278_enterp_0.t1_user</sys_name><sys_package display_value="Enterprise Digital Workplace" source="x_2060278_enterp_0">65c0ce19c36a0f14cbc0f22ed401315f</sys_package><sys_policy/><sys_scope display_value="Enterprise Digital Workplace">65c0ce19c36a0f14cbc0f22ed401315f</sys_scope><sys_security_acl display_value="x_2060278_enterp_0_t1">dc3ceae6c300dbd0cbc0f22ed4013135</sys_security_acl><sys_update_name>sys_security_acl_role_2c3ceae6c300dbd0cbc0f22ed401313c</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-10-23 16:20:35</sys_updated_on><sys_user_role display_value="x_2060278_enterp_0.t1_user" name="x_2060278_enterp_0.t1_user">bb2cea66c300dbd0cbc0f22ed401314b</sys_user_role></sys_security_acl_role></record_update>]]></payload>
+        <payload_hash>411875861</payload_hash>
+        <record_name>x_2060278_enterp_0_t1.x_2060278_enterp_0.t1_user</record_name>
+        <reverted_from/>
+        <source>a1c0ce19c36a0f14cbc0f22ed4013169</source>
+        <source_table>sys_update_set</source_table>
+        <state>previous</state>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-23 16:20:35</sys_created_on>
+        <sys_id>ec3ceae6c300dbd0cbc0f22ed4013145</sys_id>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_recorded_at>1a169906f8e0000001</sys_recorded_at>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-23 16:20:35</sys_updated_on>
+        <type>Access Roles</type>
+        <update_guid>ac3ceae67b00dbd0a2e147f461ace344</update_guid>
+        <update_guid_history>ac3ceae67b00dbd0a2e147f461ace344:411875861</update_guid_history>
+    </sys_update_version>
+    <sys_metadata_delete action="INSERT_OR_UPDATE">
+        <sys_audit_delete display_value="x_2060278_enterp_0_t1.x_2060278_enterp_0.t1_user">4ccd62eac300dbd0cbc0f22ed4013118</sys_audit_delete>
+        <sys_class_name>sys_metadata_delete</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-10-23 16:27:23</sys_created_on>
+        <sys_db_object display_value="" name="sys_security_acl_role">sys_security_acl_role</sys_db_object>
+        <sys_id>01a03693a3bb48b1800301b40c56df09</sys_id>
+        <sys_metadata>2c3ceae6c300dbd0cbc0f22ed401313c</sys_metadata>
+        <sys_mod_count>0</sys_mod_count>
+        <sys_name>x_2060278_enterp_0_t1.x_2060278_enterp_0.t1_user</sys_name>
+        <sys_package display_value="Enterprise Digital Workplace" source="x_2060278_enterp_0">65c0ce19c36a0f14cbc0f22ed401315f</sys_package>
+        <sys_parent display_value="">dc3ceae6c300dbd0cbc0f22ed4013135</sys_parent>
+        <sys_policy/>
+        <sys_scope display_value="Enterprise Digital Workplace">65c0ce19c36a0f14cbc0f22ed401315f</sys_scope>
+        <sys_scope_delete display_value="">83a52514e5db435bbd4c29f9f9035371</sys_scope_delete>
+        <sys_update_name>sys_security_acl_role_2c3ceae6c300dbd0cbc0f22ed401313c</sys_update_name>
+        <sys_update_version display_value="sys_security_acl_role_2c3ceae6c300dbd0cbc0f22ed401313c">ec3ceae6c300dbd0cbc0f22ed4013145</sys_update_version>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-10-23 16:27:23</sys_updated_on>
+    </sys_metadata_delete>
+</record_update>

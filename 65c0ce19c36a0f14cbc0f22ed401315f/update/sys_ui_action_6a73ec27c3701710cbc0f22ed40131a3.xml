@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="UTF-8"?><record_update sys_domain="global" table="sys_ui_action">
+    <sys_ui_action action="INSERT_OR_UPDATE">
+        <action_name>edw_create_follow_up_incident</action_name>
+        <active>true</active>
+        <client>false</client>
+        <client_script_v2><![CDATA[
+function createFollowUpIncident() {
+  var referenceField = "x_2060278_enterp_0_follow_up_of";
+
+  // 1. Default redirection and authorization.
+
+  action.setRedirectURL(current);
+
+  if (!gs.hasRole("itil")) {
+    gs.addErrorMessage("You do not authorized to perform this action.");
+  }
+  // 2. Retrieve the original saved Incident securely.
+  var source = new GlideRecordSecure("incident");
+
+  if (
+    !source.get(current.getUniqueValue()) ||
+    source.getValue("state") != "7"
+  ) {
+    gs.addErrorMessage(
+      "Follow-Up incidents can only be created from close incidents.",
+    );
+    return;
+  }
+  // 3. Prepare a new Incident with default values.
+  var followUp = new GlideRecordSecure('incident');
+  followUp.newRecord();
+  if(!followUp.canCreate()){
+    gs.addErrorMessage('You do not have permission to create a follow-up incident');
+    return;
+  }
+      // 4. Prepare field mappings.
+var fieldMappings ={
+    caller_id: source.getValue('caller_id'),
+    category: source.getValue('category'),
+    subcategory: source.getValue('subcategory'),
+    short_description: ('Follow-Up: ' + source.getValue('short_description')).substring(0,160),
+    description: ('Follow-Up incident for' + source.getValue('number') + '.Reasses the reported symptomd, impact and urgency.')
+
+}
+fieldMappings[referenceField] = source.getUniqueValue();
+
+  if (gs.nil(fieldMappings.caller_id)) {
+    gs.addErrorMessage("The original caller is missing or ");
+    return;
+  }
+
+
+  // 5. Validate field permissions and populate values.
+
+
+  for (var field in fieldMappings) {
+    if (
+      !followUp.isValidField(field) ||
+      !followUp.getElement(field).canCreate()
+    ) {
+      gs.addErrorMessage("Unable to populate required follow-up information.");
+      return;
+    }
+
+
+    if (!gs.nil(fieldMappings[field])) {
+      followUp.setValue(field, fieldMappings[field]);
+    }
+  }
+  // 6. Insert the new Incident.
+  var newIncidentId = followUp.Insert();
+  if (gs.nil(newIncidentId)) {
+    gs.addErrorMessage("Follow-up incident creation failed.");
+    return;
+  }
+  // 7. Display confirmation and open the new Incident.
+  gs.addErrorMessage(
+    "Follow-up incident" +
+      followUp.getValue("number") +
+      " created Successsfully.",
+  );
+  action.setRedirectURL(followUp);
+}
+
+]]></client_script_v2>
+        <comments/>
+        <condition>!current.isNewRecord() &amp;&amp;  current.getValue('state') ==='7'  &amp;&amp; current.canRead() &amp;&amp; current.hasRole('itil')</condition>
+        <form_action>true</form_action>
+        <form_button>true</form_button>
+        <form_button_icon/>
+        <form_button_v2>false</form_button_v2>
+        <form_context_menu>false</form_context_menu>
+        <form_link>false</form_link>
+        <form_menu_button_v2>false</form_menu_button_v2>
+        <form_style/>
+        <format_for_configurable_workspace>false</format_for_configurable_workspace>
+        <hint>Create a follow-up Incident from a closed Incident.</hint>
+        <isolate_script>false</isolate_script>
+        <list_action>false</list_action>
+        <list_banner_button>false</list_banner_button>
+        <list_button>false</list_button>
+        <list_button_icon/>
+        <list_choice>false</list_choice>
+        <list_context_menu>false</list_context_menu>
+        <list_link>false</list_link>
+        <list_save_with_form_button>false</list_save_with_form_button>
+        <list_style/>
+        <messages/>
+        <name>EDW - Create Follow-up Incident</name>
+        <onclick/>
+        <order>200</order>
+        <script><![CDATA[
+/*
+ * EDW - Create Follow-up Incident
+ * Server-side UI Action
+ */
+
+function createFollowUpIncident() {
+
+    var referenceField = 'x_2060278_enterp_0_follow_up_of';
+
+    gs.info('[EDW DEBUG] UI Action started');
+    gs.info('[EDW DEBUG] User: ' + gs.getUserName());
+    gs.info('[EDW DEBUG] Has ITIL role: ' + gs.hasRole('itil'));
+
+    // 1. Authorization and default redirection.
+    action.setRedirectURL(current);
+
+    if (!gs.hasRole('itil')) {
+        gs.addErrorMessage('You are not authorized to perform this action.');
+        gs.error('[EDW DEBUG] Authorization failed');
+        return;
+    }
+
+    // 2. Retrieve the original Incident securely.
+    var source = new GlideRecordSecure('incident');
+
+    if (!source.get(current.getUniqueValue()) || !source.canRead()) {
+        gs.addErrorMessage('Original Incident is missing or inaccessible.');
+        gs.error('[EDW DEBUG] Source record inaccessible');
+        return;
+    }
+
+    gs.info('[EDW DEBUG] Source Incident: ' + source.getValue('number'));
+
+    if (source.getValue('state') !== '7') {
+        gs.addErrorMessage(
+            'Follow-up incidents can only be created from closed incidents.'
+        );
+        gs.error('[EDW DEBUG] Invalid source state');
+        return;
+    }
+
+    // 3. Prepare a new Incident.
+    var followUp = new GlideRecordSecure('incident');
+    followUp.newRecord();
+
+    // 4. Prepare field mappings.
+    var fieldMappings = {
+        caller_id: source.getValue('caller_id'),
+        category: source.getValue('category'),
+        subcategory: source.getValue('subcategory'),
+
+        short_description: (
+            'Follow-up: ' + source.getValue('short_description')
+        ).substring(0, 160),
+
+        description:
+            'Follow-up incident for ' +
+            source.getValue('number') +
+            '. Reassess the reported symptoms, impact and urgency.'
+    };
+
+    fieldMappings[referenceField] = source.getUniqueValue();
+
+    if (gs.nil(fieldMappings.caller_id)) {
+        gs.addErrorMessage('The original caller is missing or inaccessible.');
+        gs.error('[EDW DEBUG] Caller validation failed');
+        return;
+    }
+
+    // 5. Validate field permissions and populate values.
+    for (var field in fieldMappings) {
+
+        if (!fieldMappings.hasOwnProperty(field)) {
+            continue;
+        }
+
+        // Skip empty optional values.
+        if (gs.nil(fieldMappings[field])) {
+            continue;
+        }
+
+        if (!followUp.isValidField(field)) {
+            gs.error('[EDW DEBUG] Invalid field: ' + field);
+            gs.addErrorMessage('Follow-up field configuration is invalid.');
+            return;
+        }
+
+        var allowed = followUp.getElement(field).canCreate();
+
+        gs.info(
+            '[EDW DEBUG] Field: ' + field +
+            ' | Can create: ' + allowed
+        );
+
+        if (!allowed) {
+            gs.addErrorMessage('Permission denied for field: ' + field);
+            gs.error('[EDW DEBUG] ACL denied: ' + field);
+            return;
+        }
+
+        followUp.setValue(field, fieldMappings[field]);
+    }
+
+    // 6. Validate record creation permission.
+    var canCreateIncident = followUp.canCreate();
+
+    gs.info(
+        '[EDW DEBUG] Can create Incident: ' + canCreateIncident
+    );
+
+    if (!canCreateIncident) {
+        gs.addErrorMessage('You do not have permission to create incidents.');
+        return;
+    }
+
+    // 7. Insert the new Incident.
+    var newIncidentId = followUp.insert();
+
+    gs.info('[EDW DEBUG] Insert result: ' + newIncidentId);
+
+    if (gs.nil(newIncidentId)) {
+        gs.addErrorMessage('Follow-up incident creation failed.');
+        gs.error('[EDW DEBUG] Insert failed');
+        return;
+    }
+
+    // 8. Display success message.
+    gs.addInfoMessage(
+        'Follow-up incident ' +
+        followUp.getValue('number') +
+        ' created successfully.'
+    );
+
+    // 9. Redirect to the new Incident.
+    action.setRedirectURL(followUp);
+
+    gs.info('[EDW DEBUG] UI Action completed successfully');
+}
+
+// 10. Execute the function.
+createFollowUpIncident();
+]]></script>
+        <show_form_icon_only>false</show_form_icon_only>
+        <show_insert>false</show_insert>
+        <show_list_icon_only>false</show_list_icon_only>
+        <show_multiple_update>false</show_multiple_update>
+        <show_query>false</show_query>
+        <show_update>true</show_update>
+        <sys_class_name>sys_ui_action</sys_class_name>
+        <sys_created_by>admin</sys_created_by>
+        <sys_created_on>2026-12-02 15:49:40</sys_created_on>
+        <sys_domain>global</sys_domain>
+        <sys_domain_path>/</sys_domain_path>
+        <sys_id>6a73ec27c3701710cbc0f22ed40131a3</sys_id>
+        <sys_mod_count>6</sys_mod_count>
+        <sys_name>EDW - Create Follow-up Incident</sys_name>
+        <sys_overrides/>
+        <sys_package display_value="Enterprise Digital Workplace" source="x_2060278_enterp_0">65c0ce19c36a0f14cbc0f22ed401315f</sys_package>
+        <sys_policy/>
+        <sys_scope display_value="Enterprise Digital Workplace">65c0ce19c36a0f14cbc0f22ed401315f</sys_scope>
+        <sys_update_name>sys_ui_action_6a73ec27c3701710cbc0f22ed40131a3</sys_update_name>
+        <sys_updated_by>admin</sys_updated_by>
+        <sys_updated_on>2026-12-07 16:53:52</sys_updated_on>
+        <table>incident</table>
+        <ui11_compatible>true</ui11_compatible>
+        <ui16_compatible>false</ui16_compatible>
+    </sys_ui_action>
+</record_update>
